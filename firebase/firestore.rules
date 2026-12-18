@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isManager() {
+      return isSignedIn() && userRole() == 'MANAGER';
+    }
+
+    // Users can read their own profile; managers can read all rep profiles.
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isManager());
+      allow write: if false;
+    }
+
+    // Reps can read shops assigned to them; managers can read all shops.
+    match /shops/{shopId} {
+      allow read: if isSignedIn() && (
+        isManager() || request.auth.uid in resource.data.assignedRepIds
+      );
+      allow write: if false;
+    }
+
+    // All authenticated users can read the product catalog; managers can add/update/delete products.
+    match /products/{productId} {
+      allow read: if isSignedIn();
+      allow write: if isManager();
+    }
+
+    // Reps can create/update their own visits; managers can read all visits.
+    match /visits/{visitId} {
+      allow read: if isSignedIn() && (
+        isManager() || resource.data.repId == request.auth.uid
+      );
+      allow create, update: if isSignedIn() && request.resource.data.repId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // Reps can create/update their own orders; managers can read all orders.
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (
+        isManager() || resource.data.repId == request.auth.uid
+      );
+      allow create, update: if isSignedIn() && request.resource.data.repId == request.auth.uid;
+      allow delete: if false;
+    }
+  }
+}
