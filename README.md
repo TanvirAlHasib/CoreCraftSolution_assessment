@@ -2,7 +2,7 @@
 
 A native Android (Java, Material 3) field sales application with two roles (**Rep** and **Manager**) backed by **Room** (local source of truth) and **Firebase** (Auth, Cloud Firestore, Firebase Storage).
 
-- **Demo Video:** _[Add demo video link here]_
+- **Demo Video:** https://drive.google.com/file/d/1LxG18rT-yLTchlmAI7gD-PsjeCYqdeqY/view?usp=sharing
 - **APK Download:** Build locally (`app/build/outputs/apk/debug/app-debug.apk`) or attach to GitHub Releases.
 
 ---
