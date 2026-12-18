@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">FieldSales</string>
+    <string name="demo_rep_email">rep@fieldsales.demo</string>
+    <string name="demo_rep_password">DemoPass123!</string>
+    <string name="demo_manager_email">manager@fieldsales.demo</string>
+    <string name="demo_manager_password">DemoPass123!</string>
 </resources>

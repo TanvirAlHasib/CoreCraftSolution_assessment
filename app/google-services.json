@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1001373582589",
+    "project_id": "fieldsales-fa38e",
+    "storage_bucket": "fieldsales-fa38e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1001373582589:android:a2e11ab1ba01f02403aa94",
+        "android_client_info": {
+          "package_name": "com.stardust.fieldsales"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6sNjwHMERapEMMpUWxjwqngTPDUCxDXM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

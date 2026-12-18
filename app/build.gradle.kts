@@ -1,8 +1,9 @@
-import org.gradle.kotlin.dsl.annotationProcessor
-import org.gradle.kotlin.dsl.implementation
-
 plugins {
     alias(libs.plugins.android.application)
+}
+
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 android {
@@ -41,18 +42,31 @@ dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
+    implementation(libs.firebase.common)
     implementation(libs.material)
+    implementation(libs.swiperefreshlayout)
+    implementation(libs.glide)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-    // dependencies needed for this project
-    // dependencies needed for this project
-    val roomVersion = "2.6.1"
+
+    // Room
+    val roomVersion = "2.7.1"
     implementation("androidx.room:room-runtime:$roomVersion")
     annotationProcessor("androidx.room:room-compiler:$roomVersion")
 
+    // Lifecycle & WorkManager
     implementation("androidx.lifecycle:lifecycle-viewmodel:2.11.1")
     implementation("androidx.lifecycle:lifecycle-livedata:2.11.1")
     implementation("androidx.work:work-runtime:2.12.0")
+
+    // Location
     implementation("com.google.android.gms:play-services-location:21.3.0")
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.storage)
 }
