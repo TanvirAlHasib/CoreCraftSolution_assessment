@@ -6,8 +6,15 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {Shop.class, Product.class, Visit.class,
-        Order.class, OrderItem.class}, version = 1, exportSchema = false)
+/**
+ * Central Room database storing offline-first FieldSales entities:
+ * assigned shops, product catalog, check-in visits, and orders with line items.
+ */
+@Database(
+        entities = {Shop.class, Product.class, Visit.class, Order.class, OrderItem.class},
+        version = 2,
+        exportSchema = false
+)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract ShopDao shopDao();
     public abstract ProductDao productDao();
@@ -20,8 +27,13 @@ public abstract class AppDatabase extends RoomDatabase {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
                 if (INSTANCE == null) {
-                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
-                            AppDatabase.class, "fieldsales.db").build();
+                    INSTANCE = Room.databaseBuilder(
+                                    context.getApplicationContext(),
+                                    AppDatabase.class,
+                                    "fieldsales.db"
+                            )
+                            .fallbackToDestructiveMigration()
+                            .build();
                 }
             }
         }
